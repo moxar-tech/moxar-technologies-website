@@ -1,6 +1,7 @@
 {
   "name": "moxar-technologies-website",
   "version": "0.1.0",
+  "packageManager": "npm@11.6.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -35,5 +36,8 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "diff": "^9.0.0"
   }
 }
