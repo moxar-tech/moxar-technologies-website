@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "moxar-technologies-website",
+  "name": "moxar",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-21",
   "compatibility_flags": ["nodejs_compat"],
@@ -14,7 +14,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "moxar-technologies-website",
+      "service": "moxar",
     },
   ],
   "observability": {
