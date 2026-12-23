@@ -1,19 +1,26 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Home, Cpu, Users, LayoutGrid, Mail } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import {
+  HomeIcon,
+  ServicesIcon,
+  AboutIcon,
+  PortfolioIcon,
+  ContactIcon,
+} from "./NavIcons"
 
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin)
 
 const navLinks = [
-  { id: "home", label: "Home", Icon: Home },
-  { id: "services", label: "Services", Icon: Cpu },
-  { id: "about", label: "About", Icon: Users },
-  { id: "portfolio", label: "Portfolio", Icon: LayoutGrid },
-  { id: "contact", label: "Contact", Icon: Mail },
+  { id: "home", label: "Home", Icon: HomeIcon },
+  { id: "services", label: "Services", Icon: ServicesIcon },
+  { id: "about", label: "About", Icon: AboutIcon },
+  { id: "portfolio", label: "Portfolio", Icon: PortfolioIcon },
+  { id: "contact", label: "Contact", Icon: ContactIcon },
 ]
 
 const glass =
@@ -38,8 +45,10 @@ export default function Navbar() {
         hidden = next
         gsap.to(root.current, {
           yPercent: next ? -130 : 0,
-          duration: reducedMotion() ? 0 : 0.45,
-          ease: "power3.out",
+          scale: next ? 0.9 : 1,
+          transformOrigin: "50% 0%",
+          duration: reducedMotion() ? 0 : next ? 0.5 : 0.7,
+          ease: next ? "power2.inOut" : "back.out(1.4)",
           overwrite: true,
         })
       }
@@ -118,6 +127,17 @@ export default function Navbar() {
           ease: "back.out(2)",
         },
       )
+      // Draws each stroke of the icons
+      gsap.fromTo(
+        ".mx-icon :is(path, circle, rect, line, polyline, polygon, ellipse)",
+        { drawSVG: "0%" },
+        {
+          drawSVG: "100%",
+          duration: 0.8 * d,
+          stagger: 0.03 * d,
+          ease: "power2.inOut",
+        },
+      )
     },
     { dependencies: [open], scope: root },
   )
@@ -146,17 +166,17 @@ export default function Navbar() {
           aria-label="Main"
           className={`relative rounded-2xl ${glass}`}
         >
-          <div className="flex h-14 items-center justify-between gap-10 pl-3 pr-2">
+          <div className="flex h-14 items-center justify-between gap-4 pl-3 pr-2 md:gap-24 md:pl-5 lg:gap-40">
             <a
               href="#home"
-              className="flex items-center gap-2"
+              className="flex min-w-0 items-center gap-2"
               onClick={() => setOpen(false)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/moxar-logo.svg"
                 alt=""
-                className="h-8 w-auto"
+                className="h-8 w-auto max-w-[9rem] object-contain"
               />
             </a>
 
@@ -166,10 +186,9 @@ export default function Navbar() {
                   <a
                     href={`#${id}`}
                     aria-current={active === id ? "location" : undefined}
-                    className="group relative block rounded-xl px-3.5 py-2 text-sm font-medium text-[#003049]/75 transition-colors hover:bg-[#003049]/5 hover:text-[#003049] aria-[current]:bg-[#003049] aria-[current]:text-white"
+                    className="block rounded-xl px-3.5 py-2 text-sm font-medium text-[#003049]/75 transition-colors hover:bg-[#003049]/5 hover:text-[#003049] aria-[current]:bg-[#003049] aria-[current]:text-white"
                   >
                     {label}
-                    <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#F97316] opacity-0 shadow-[0_0_8px_2px_#F97316] group-aria-[current]:opacity-100" />
                   </a>
                 </li>
               ))}
@@ -181,7 +200,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative h-10 w-10 rounded-xl bg-[#003049] md:hidden"
+              className="relative h-10 w-10 shrink-0 rounded-xl bg-[#003049] md:hidden"
             >
               <span
                 className={`absolute left-2.5 h-0.5 w-5 rounded bg-white transition-all ${open ? "top-[19px] rotate-45" : "top-[15px]"}`}
@@ -213,11 +232,7 @@ export default function Navbar() {
                   className="group flex items-center gap-3 rounded-xl p-2 font-medium text-[#003049] aria-[current]:bg-[#003049] aria-[current]:text-white"
                 >
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#003049]/10 bg-white text-[#003049] group-aria-[current]:text-[#F97316]">
-                    <Icon
-                      className="mx-icon"
-                      size={20}
-                      aria-hidden
-                    />
+                    <Icon className="mx-icon h-5 w-5" />
                   </span>
                   {label}
                 </a>
