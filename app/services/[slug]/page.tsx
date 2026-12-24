@@ -14,7 +14,10 @@ export const generateStaticParams = () => services.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props) {
   const s = await find(params)
   return s
-    ? { title: `${s.title} | Moxar Technologies`, description: s.description }
+    ? {
+        title: `${s.title} in Uganda | Moxar Technologies`,
+        description: s.description,
+      }
     : {}
 }
 
