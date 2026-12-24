@@ -23,23 +23,37 @@ export const services = [
       "Business websites and online stores",
       "Web applications and dashboards",
       "Cross-platform mobile apps",
-      "Hosting, updates and maintenance",
+      "Updates and maintenance",
     ],
     icon: "M3 4h12v12H3zM6 20h6M9 16v4M15 9h6v12h-6zM17.5 18h1",
   },
   {
     slug: "network-solutions",
     title: "Network Solutions",
-    tags: ["Setup", "Security", "Maintenance"],
+    tags: ["Hotspots", "Setup", "Support"],
     description:
-      "We design, install and look after networks that keep your people connected and your data protected.",
+      "We install and look after networks and hotspots that keep your people connected.",
     deliver: [
       "Network planning and cabling",
       "Router, switch and Wi-Fi configuration",
-      "Firewalls and VPN access",
+      "Hotspot business setups",
       "Monitoring and troubleshooting",
     ],
     icon: "M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4",
+  },
+  {
+    slug: "web-hosting",
+    title: "Web Hosting",
+    tags: ["Domains", "Hosting", "Business Email"],
+    description:
+      "We get your website online and keep it there, handling the domain, hosting and email setup for you.",
+    deliver: [
+      "Domain registration and DNS setup",
+      "Website hosting and SSL",
+      "Business email setup",
+      "Backups and updates",
+    ],
+    icon: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
   },
   {
     slug: "graphic-design",

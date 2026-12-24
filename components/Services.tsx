@@ -64,7 +64,7 @@ export default function Services() {
         Services
       </p>
       <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
-        Five disciplines, one tech partner.
+        Six disciplines, one tech partner.
       </h2>
       <p className="mt-4 max-w-xl text-[#003049]/70">
         Most business problems cross more than one of these, so we handle them

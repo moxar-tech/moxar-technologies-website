@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "mobile app developer Uganda",
     "network technician Uganda",
     "graphic design Uganda",
+    "web hosting Uganda",
     "IT services Hoima",
     "web design Hoima",
     "network technician Hoima",
