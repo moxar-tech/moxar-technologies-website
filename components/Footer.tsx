@@ -1,12 +1,12 @@
 // components/Footer.tsx
 
- 'use client'
-import Link from 'next/link'
-import { Mail, Phone, MapPin, ArrowUp } from 'lucide-react'
+"use client"
+import Link from "next/link"
+import { Mail, Phone, MapPin, ArrowUp } from "lucide-react"
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   return (
@@ -26,13 +26,14 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-600 mb-4">
-              Innovative IT solutions for modern businesses. Software development, network solutions, and creative design.
+              Innovative IT solutions for modern businesses. Software
+              development, network solutions, and creative design.
             </p>
             <div className="flex space-x-3">
-              {['in', 'tw', 'gh', 'db'].map((social, index) => (
+              {["in", "tw", "gh", "db"].map((social, index) => (
                 <a
                   key={index}
-                  href="#"
+                  href="/#"
                   className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-gray-600 hover:bg-[#003049] hover:text-white transition-colors shadow-sm"
                 >
                   <span className="text-xs font-medium">{social}</span>
@@ -45,16 +46,18 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-[#003049] mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              {['Home', 'Services', 'About', 'Portfolio', 'Contact'].map((link) => (
-                <li key={link}>
-                  <Link
-                    href={`#${link.toLowerCase()}`}
-                    className="text-gray-600 hover:text-[#F97316] transition-colors"
-                  >
-                    {link}
-                  </Link>
-                </li>
-              ))}
+              {["Home", "Services", "About", "Portfolio", "Contact"].map(
+                (link) => (
+                  <li key={link}>
+                    <Link
+                      href={`/#${link.toLowerCase()}`}
+                      className="text-gray-600 hover:text-[#F97316] transition-colors"
+                    >
+                      {link}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </div>
 
@@ -63,15 +66,15 @@ export default function Footer() {
             <h3 className="font-semibold text-[#003049] mb-4">Services</h3>
             <ul className="space-y-2">
               {[
-                'Software Development',
-                'Network Solutions',
-                'Graphic Design',
-                'Web Development',
-                'IT Consulting',
+                "Software Development",
+                "Network Solutions",
+                "Graphic Design",
+                "Web Development",
+                "IT Consulting",
               ].map((service) => (
                 <li key={service}>
                   <Link
-                    href="#services"
+                    href="/#services"
                     className="text-gray-600 hover:text-[#F97316] transition-colors"
                   >
                     {service}
@@ -86,22 +89,35 @@ export default function Footer() {
             <h3 className="font-semibold text-[#003049] mb-4">Contact Info</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <Mail size={18} className="text-[#F97316] flex-shrink-0 mt-1" />
-                <a href="mailto:info@moxar.net" className="text-gray-600 hover:text-[#003049]">
-                  info@moxar.net
+                <Mail
+                  size={18}
+                  className="text-[#F97316] flex-shrink-0 mt-1"
+                />
+                <a
+                  href="mailto:kyokuhairemark@gmail.com"
+                  className="text-gray-600 hover:text-[#003049]"
+                >
+                  kyokuhairemark@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone size={18} className="text-[#F97316] flex-shrink-0 mt-1" />
-                <a href="tel:+254700232962" className="text-gray-600 hover:text-[#003049]">
-                  0700 232 962
+                <Phone
+                  size={18}
+                  className="text-[#F97316] flex-shrink-0 mt-1"
+                />
+                <a
+                  href="tel:+256700232962"
+                  className="text-gray-600 hover:text-[#003049]"
+                >
+                  0709 295 682
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-[#F97316] flex-shrink-0 mt-1" />
-                <span className="text-gray-600">
-                  Hoima city, Uganda
-                </span>
+                <MapPin
+                  size={18}
+                  className="text-[#F97316] flex-shrink-0 mt-1"
+                />
+                <span className="text-gray-600">Hoima city, Uganda</span>
               </li>
             </ul>
           </div>
@@ -110,14 +126,21 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-600">
-            © {new Date().getFullYear()} Moxar Technologies. All rights reserved.
+            © {new Date().getFullYear()} Moxar Technologies. All rights
+            reserved.
           </p>
-          
+
           <div className="flex gap-6 text-sm">
-            <Link href="#" className="text-gray-600 hover:text-[#003049]">
+            <Link
+              href="/#"
+              className="text-gray-600 hover:text-[#003049]"
+            >
               Privacy Policy
             </Link>
-            <Link href="#" className="text-gray-600 hover:text-[#003049]">
+            <Link
+              href="/#"
+              className="text-gray-600 hover:text-[#003049]"
+            >
               Terms of Service
             </Link>
           </div>

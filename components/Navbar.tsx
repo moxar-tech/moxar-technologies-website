@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
@@ -32,6 +34,7 @@ const reducedMotion = () =>
 
 export default function Navbar() {
   const root = useRef<HTMLElement>(null)
+  const pathname = usePathname()
   const openRef = useRef(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState("home")
@@ -88,7 +91,7 @@ export default function Navbar() {
       root.current?.addEventListener("focusin", show)
       return () => root.current?.removeEventListener("focusin", show)
     },
-    { scope: root },
+    { scope: root, dependencies: [pathname], revertOnUpdate: true },
   )
 
   // Mobile menu animation, including the icons
@@ -167,8 +170,9 @@ export default function Navbar() {
           className={`relative rounded-2xl ${glass}`}
         >
           <div className="flex h-14 items-center justify-between gap-4 pl-3 pr-2 md:gap-24 md:pl-5 lg:gap-40">
-            <a
-              href="#home"
+            <Link
+              href="/#home"
+              scroll={pathname !== "/"}
               className="flex min-w-0 items-center gap-2"
               onClick={() => setOpen(false)}
             >
@@ -178,18 +182,19 @@ export default function Navbar() {
                 alt=""
                 className="h-8 w-auto max-w-[9rem] object-contain"
               />
-            </a>
+            </Link>
 
             <ul className="hidden items-center gap-1 md:flex">
               {navLinks.map(({ id, label }) => (
                 <li key={id}>
-                  <a
-                    href={`#${id}`}
+                  <Link
+                    href={`/#${id}`}
+                    scroll={pathname !== "/"}
                     aria-current={active === id ? "location" : undefined}
                     className="block rounded-xl px-3.5 py-2 text-sm font-medium text-[#003049]/75 transition-colors hover:bg-[#003049]/5 hover:text-[#003049] aria-[current]:bg-[#003049] aria-[current]:text-white"
                   >
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -225,8 +230,9 @@ export default function Navbar() {
                 key={id}
                 className="mx-item"
               >
-                <a
-                  href={`#${id}`}
+                <Link
+                  href={`/#${id}`}
+                  scroll={pathname !== "/"}
                   onClick={() => setOpen(false)}
                   aria-current={active === id ? "location" : undefined}
                   className="group flex items-center gap-3 rounded-xl p-2 font-medium text-[#003049] aria-[current]:bg-[#003049] aria-[current]:text-white"
@@ -235,7 +241,7 @@ export default function Navbar() {
                     <Icon className="mx-icon h-5 w-5" />
                   </span>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

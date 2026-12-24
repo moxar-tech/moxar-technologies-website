@@ -1,99 +1,121 @@
-// components/Services.tsx
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { Code, Network, PenTool, Globe, Database, Smartphone } from 'lucide-react'
+import { useRef } from "react"
+import Link from "next/link"
+import gsap from "gsap"
+import { useGSAP } from "@gsap/react"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
+import { services } from "@/lib/services"
 
-const services = [
-  {
-    icon: Code,
-    title: 'Software Development',
-    description: 'Custom software solutions tailored to your business needs, from web applications to enterprise systems.',
-    color: 'from-blue-500 to-[#003049]',
-  },
-  {
-    icon: Network,
-    title: 'Network Solutions',
-    description: 'Professional network setup, configuration, and maintenance for optimal performance and security.',
-    color: 'from-orange-500 to-[#F97316]',
-  },
-  {
-    icon: PenTool,
-    title: 'Graphic Design',
-    description: 'Creative design services including branding, UI/UX, and marketing materials that stand out.',
-    color: 'from-purple-500 to-[#003049]',
-  },
-  {
-    icon: Globe,
-    title: 'Web Development',
-    description: 'Responsive, modern websites and web applications built with the latest technologies.',
-    color: 'from-green-500 to-[#F97316]',
-  },
-  {
-    icon: Database,
-    title: 'IT Consulting',
-    description: 'Expert advice on technology strategy, infrastructure, and digital transformation.',
-    color: 'from-red-500 to-[#003049]',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile Development',
-    description: 'Native and cross-platform mobile applications for iOS and Android.',
-    color: 'from-yellow-500 to-[#F97316]',
-  },
-]
+gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, ScrambleTextPlugin)
 
 export default function Services() {
+  const root = useRef<HTMLElement>(null)
+
+  const { contextSafe } = useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.utils
+          .toArray<HTMLElement>(".mx-row", root.current)
+          .forEach((row) => {
+            gsap
+              .timeline({ scrollTrigger: { trigger: row, start: "top 88%" } })
+              .from(row, {
+                y: 50,
+                autoAlpha: 0,
+                duration: 0.7,
+                ease: "power3.out",
+              })
+              .from(
+                row.querySelector("path"),
+                { drawSVG: "0%", duration: 1 },
+                0.2,
+              )
+          })
+      })
+    },
+    { scope: root },
+  )
+
+  // Hover: the icon redraws and the title "decodes"
+  const decode = contextSafe((row: HTMLElement, title: string) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    gsap.fromTo(
+      row.querySelector("path"),
+      { drawSVG: "0%" },
+      { drawSVG: "100%", duration: 0.7, overwrite: true },
+    )
+    gsap.to(row.querySelector(".mx-title"), {
+      duration: 0.8,
+      overwrite: true,
+      scrambleText: { text: title, chars: "01<>/_", speed: 0.6 },
+    })
+  })
+
   return (
-    <section id="services" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#003049] mb-4">
-            Our Services
-          </h2>
-          <div className="w-20 h-1 bg-[#F97316] mx-auto mb-6" />
-          <p className="text-lg text-gray-600">
-            We offer comprehensive IT solutions to help your business succeed in the digital landscape
-          </p>
-        </motion.div>
+    <section
+      id="services"
+      ref={root}
+      className="mx-auto max-w-6xl px-4 py-24 text-[#003049]"
+    >
+      <p className="text-sm uppercase tracking-[0.25em] text-[#F97316]">
+        Services
+      </p>
+      <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
+        Five disciplines, one tech partner.
+      </h2>
+      <p className="mt-4 max-w-xl text-[#003049]/70">
+        Most business problems cross more than one of these, so we handle them
+        together.
+      </p>
 
-        {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+      <ul className="mt-12 border-t border-[#003049]/15">
+        {services.map((s, i) => (
+          <li
+            key={s.slug}
+            className="mx-row border-b border-[#003049]/15"
+          >
+            <Link
+              href={`/services/${s.slug}`}
+              onPointerEnter={(e) => decode(e.currentTarget, s.title)}
+              className="group relative isolate flex items-center gap-4 overflow-hidden px-2 py-7 transition-colors duration-300 hover:text-white focus-visible:text-white md:gap-8 md:px-6"
             >
-              {/* Icon */}
-              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} p-3 mb-4 group-hover:scale-110 transition-transform`}>
-                <service.icon className="w-full h-full text-white" />
-              </div>
-
-              {/* Content */}
-              <h3 className="text-xl font-semibold text-[#003049] mb-3">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 mb-4">
-                {service.description}
-              </p>
-
-              {/* Hover Effect Line */}
-              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#F97316] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-            </motion.div>
-          ))}
-        </div>
-      </div>
+              <span className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-[#003049] transition-transform duration-300 group-hover:scale-y-100 group-focus-visible:scale-y-100" />
+              <span className="self-start font-mono text-sm text-[#F97316]">
+                0{i + 1}
+              </span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="hidden h-10 w-10 shrink-0 sm:block"
+              >
+                <path d={s.icon} />
+              </svg>
+              <span className="min-w-0 flex-1 md:flex md:items-center md:justify-between md:gap-6">
+                <h3 className="mx-title text-2xl font-semibold md:text-3xl">
+                  {s.title}
+                </h3>
+                <span className="mt-2 block text-sm opacity-70 md:mt-0 md:max-w-xs md:text-right">
+                  {s.tags.join(" · ")}
+                </span>
+              </span>
+              <span
+                aria-hidden
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-current text-xl transition-all duration-300 group-hover:rotate-45 group-hover:border-[#F97316] group-hover:bg-[#F97316]"
+              >
+                ↗
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

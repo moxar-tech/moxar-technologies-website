@@ -39,6 +39,7 @@ export default function PixelHeadline() {
 
     // Draw the text off screen, then turn every filled spot into a "pixel"
     const build = (changed: "all" | "verb") => {
+      if (!width) return // hidden, for example after moving to another page
       const family = getComputedStyle(el).fontFamily
       const off = document.createElement("canvas")
       const o = off.getContext("2d", { willReadFrequently: true })!
@@ -157,7 +158,7 @@ export default function PixelHeadline() {
     document.documentElement.addEventListener("pointerleave", leave)
 
     const observer = new ResizeObserver(() => {
-      if (!width || el.clientWidth === width) return
+      if (!el.clientWidth || el.clientWidth === width) return
       width = el.clientWidth
       build("all")
     })
@@ -165,7 +166,8 @@ export default function PixelHeadline() {
 
     document.fonts
       .load(`800 48px ${getComputedStyle(el).fontFamily}`)
-      .finally(() => {
+      .catch(() => {})
+      .then(() => {
         if (!alive) return
         width = el.clientWidth
         build("all")

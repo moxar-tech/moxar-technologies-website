@@ -1,15 +1,15 @@
 // app/layout.tsx
 import type { Metadata } from "next"
-import { Inter, Geist } from "next/font/google"
+import { Inter, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import SmoothScroll from "@/components/SmoothScroll"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { cn } from "@/lib/utils"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" })
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 export const metadata: Metadata = {
   title:
@@ -45,9 +45,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("scroll-smooth", "font-sans", geist.variable)}
+      className={`${inter.variable} ${space.variable}`}
     >
-      <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
+      <body className={` bg-white text-gray-900 antialiased`}>
         <SmoothScroll>
           <Navbar />
           <main className="min-h-screen">{children}</main>
